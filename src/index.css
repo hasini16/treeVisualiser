@@ -1,0 +1,218 @@
+/* --- BASE LAYOUT --- */
+html, body, #root {
+  height: 100vh;
+  width: 100vw;
+  margin: 0;
+  padding: 0;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  color: #111827;
+  background: #fdf2f8; 
+  overflow: hidden; 
+  box-sizing: border-box;
+}
+
+/* Master wrapper that holds both Header and Canvas */
+.main-layout {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  width: 100vw;
+  padding: 16px;
+  box-sizing: border-box;
+  gap: 16px; /* Space between header and canvas */
+}
+
+/* --- THE HORIZONTAL HEADER --- */
+.top-header {
+  display: flex;
+  flex-direction: row; /* Horizontal layout */
+  justify-content: space-between; /* Pushes Title left, Button right */
+  align-items: center; /* Vertically centers them */
+  background: white;
+  padding: 1rem 2rem;
+  border-radius: 16px;
+  box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+  border: 1px solid #e5e7eb;
+}
+
+.top-header h1 {
+  margin: 0;
+  font-size: 1.5rem;
+  color: #1f2937;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+}
+
+/* --- THE CUTE BORDER CONTAINER --- */
+.app-container {
+  flex: 1; /* Automatically takes up the remaining height under the header */
+  border: 4px dashed #f472b6; 
+  border-radius: 32px; 
+  background: #ffffff; 
+  box-shadow: 0 10px 30px rgba(244, 114, 182, 0.2); 
+  position: relative;
+  overflow: hidden; 
+  box-sizing: border-box;
+}
+
+/* --- REACT FLOW NODE ANIMATIONS --- */
+.react-flow__node {
+  transition: transform 0.4s cubic-bezier(0.25, 1, 0.5, 1), opacity 0.3s ease !important;
+  border-radius: 8px;
+  box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+  border: 1px solid #e5e7eb;
+}
+
+/* --- CUSTOM NODE STYLES --- */
+.custom-node-content {
+  width: 172px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 500;
+}
+.custom-node-content:hover
+{
+  background: #f3f4f6;
+  border: 2px solid black;
+  border-radius: 9%;
+  transition: 1.5s ease-in-out;
+}
+
+.add-child-dot {
+  position: absolute;
+  bottom: -12px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #3b82f6;
+  color: white;
+  border: 2px solid white;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  font-weight: bold;
+  opacity: 0;           
+  transition: all 0.2s ease;
+  box-shadow: 0 2px 4px rgb(0 0 0 / 0.2);
+  z-index: 10;
+  padding: 0;
+  line-height: 1;
+}
+
+.react-flow__node:hover .add-child-dot {
+  opacity: 1;
+}
+
+.add-child-dot:hover {
+  background: #2563eb;
+  transform: translateX(-50%) scale(1.15);
+}
+
+/* --- UI PANELS --- */
+.ui-panel {
+  background: white;
+  border-radius: 12px;
+  padding: 1.5rem;
+  box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+  border: 1px solid #e5e7eb;
+  backdrop-filter: blur(8px);
+  background: rgba(255, 255, 255, 0.95);
+}
+
+.action-panel {
+  width: 280px;
+  margin-top: 10px;
+  margin-right: 10px;
+}
+
+.action-panel h3 {
+  margin: 0 0 1rem 0;
+  font-size: 1.1rem;
+  color: #111827;
+}
+
+/* --- BUTTONS & FORMS --- */
+.button-group {
+  display: flex;
+  gap: 0.75rem;
+}
+
+.btn {
+  padding: 0.5rem 1rem;
+  border-radius: 6px;
+  border: none;
+  font-weight: 600;
+  font-size: 0.875rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.add-btn {
+  background: #3b82f6;
+  color: white;
+}
+
+.add-btn:hover {
+  background: #2563eb;
+  transform: translateY(-1px);
+}
+
+.del-btn {
+  background: #ef4444;
+  color: white;
+}
+
+.del-btn:hover {
+  background: white;
+  border: 2px solid #dc2626;
+  color: #dc2626;
+  transform: translateY(-1px);
+}
+
+.submit-btn {
+  width: 100%;
+  margin-top: 1rem;
+  padding: 0.75rem;
+}
+
+.input-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.input-group label {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #4b5563;
+}
+
+input, select {
+  padding: 0.5rem;
+  border-radius: 6px;
+  border: 1px solid #d1d5db;
+  font-size: 0.875rem;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  outline: none;
+  box-sizing: border-box;
+  width: 100%;
+}
+
+input:focus, select:focus {
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+}
+
+.warning-text {
+  font-size: 0.75rem;
+  color: #ef4444;
+  margin: 0;
+  line-height: 1.4;
+}
